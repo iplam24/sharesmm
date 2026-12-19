@@ -1,0 +1,913 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-secondary: #0f172a;
+}
+
+:root {
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --brand: #3b82f6;
+}
+
+html.dark {
+  --surface: #020617; /* Slate 950 */
+  --surface-2: #0f172a; /* Slate 900 */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(1000px 600px at 0% -10%, rgba(139, 92, 246, 0.15), transparent 60%),
+    radial-gradient(1000px 600px at 100% 115%, rgba(59, 130, 246, 0.15), transparent 62%),
+    var(--surface);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  transition: background-color 0.5s ease;
+}
+
+html.dark body {
+  background:
+    radial-gradient(1000px 600px at 0% -10%, rgba(168, 85, 247, 0.12), transparent 70%),
+    radial-gradient(1200px 800px at 100% 115%, rgba(6, 182, 212, 0.1), transparent 70%),
+    var(--surface);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+/* --- BADASS EFFECTS --- */
+
+/* 1. Animated Text Gradient */
+.animate-gradient-text {
+  background-size: 300%;
+  animation: gradient-text 5s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes gradient-text {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. Shimmer/Shine Effect for Buttons/Cards */
+.hover-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.hover-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shimmer 3s infinite;
+  pointer-events: none;
+}
+.dark .hover-shimmer::before {
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* 3. Glowing Spinning Border for VIP Cards */
+.vip-glow-card {
+  position: relative;
+  border-radius: 1rem;
+}
+.vip-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 1.1rem;
+  background: conic-gradient(from 0deg, transparent 0 340deg, #3b82f6 360deg);
+  animation: spin 3s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.dark .vip-glow-card::before {
+  background: conic-gradient(from 0deg, transparent 0 200deg, #8b5cf6 260deg, #06b6d4 360deg);
+}
+.vip-glow-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 4. Floating Animation */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+#app {
+  min-height: 100vh;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+/* --- EXTRA PREMIUM BADASS EFFECTS --- */
+
+/* 5. QR Scan Laser Animation */
+.qr-scanner-box {
+  position: relative;
+  overflow: hidden;
+}
+.qr-scanner-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #10b981, transparent);
+  box-shadow: 0 0 8px 3px rgba(16, 185, 129, 0.8);
+  animation: qr-scan 2.5s ease-in-out infinite;
+}
+@keyframes qr-scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* 6. VIP metallic-sweep reflection */
+.metallic-gold {
+  position: relative;
+  overflow: hidden;
+}
+.metallic-gold::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  animation: metallic-sweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.dark .metallic-gold::after {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+@keyframes metallic-sweep {
+  0% { left: -60%; }
+  30% { left: 140%; }
+  100% { left: 140%; }
+}
+
+/* 7. Pulsating Dot for progress bar */
+.bead-glow-dot {
+  box-shadow: 0 0 12px 4px rgba(251, 191, 36, 0.8);
+  animation: bead-pulse 2s infinite alternate;
+}
+@keyframes bead-pulse {
+  0% { transform: scale(0.9); box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.6); }
+  100% { transform: scale(1.2); box-shadow: 0 0 16px 6px rgba(251, 191, 36, 0.9); }
+}
+
+/* 8. Tech Grid Pattern background */
+.tech-grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+.dark .tech-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(51, 65, 85, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.15) 1px, transparent 1px);
+}
+
+/* 9. Floating background blob */
+.floating-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  animation: blob-float 15s ease-in-out infinite alternate;
+}
+@keyframes blob-float {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(50px, 80px) scale(1.1); }
+  100% { transform: translate(-30px, -50px) scale(0.9); }
+}
+
+/* 10. Platform accents glow */
+.accent-glow-facebook {
+  box-shadow: 0 0 20px -3px rgba(24, 119, 242, 0.15);
+  border-color: rgba(24, 119, 242, 0.3) !important;
+}
+.accent-glow-tiktok {
+  box-shadow: 0 0 20px -3px rgba(254, 44, 85, 0.15);
+  border-color: rgba(254, 44, 85, 0.3) !important;
+}
+.accent-glow-instagram {
+  box-shadow: 0 0 20px -3px rgba(225, 48, 108, 0.15);
+  border-color: rgba(225, 48, 108, 0.3) !important;
+}
+.accent-glow-youtube {
+  box-shadow: 0 0 20px -3px rgba(255, 0, 0, 0.15);
+  border-color: rgba(255, 0, 0, 0.3) !important;
+}
+
+/* 11. Sliding transition for sidebar network sub-categories */
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 500px;
+  opacity: 1;
+  overflow: hidden;
+}
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* 12. Vercel-style Card Cursor Spotlight Glow */
+.premium-card-glow {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+.premium-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.03)
+  );
+  -webkit-mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.4s ease;
+}
+.premium-card-glow:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.5) 0%,
+    rgba(139, 92, 246, 0.5) 50%,
+    rgba(6, 182, 212, 0.5) 100%
+  );
+}
+.premium-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(99, 102, 241, 0.07),
+    transparent 80%
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.dark .premium-card-glow::after {
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(139, 92, 246, 0.12),
+    transparent 80%
+  );
+}
+.premium-card-glow:hover::after {
+  opacity: 1;
+}
+
+/* 13. Running Gradient Border & Neon Tracks */
+.glow-track-active {
+  position: relative;
+}
+.glow-track-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #10b981, #3b82f6);
+  background-size: 200% auto;
+  animation: glow-track-run 3s linear infinite;
+}
+@keyframes glow-track-run {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.spinning-glow-border {
+  position: relative;
+  overflow: hidden;
+}
+.spinning-glow-border::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, #3b82f6, #ec4899, #10b981, #8b5cf6, #3b82f6);
+  animation: spin 6s linear infinite;
+  z-index: 0;
+}
+.spinning-glow-border-inner {
+  position: relative;
+  z-index: 1;
+  background: white;
+  border-radius: inherit;
+  margin: 1.5px;
+  height: calc(100% - 3px);
+  width: calc(100% - 3px);
+}
+.dark .spinning-glow-border-inner {
+  background: #0f172a; /* slate-900 */
+}
+
+/* 14. Hologram Glitch & Scanline Effect */
+.hologram-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.hologram-scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.06), 
+    rgba(0, 255, 0, 0.02), 
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+.glitch-anim {
+  animation: glitch 1s linear infinite alternate;
+}
+@keyframes glitch {
+  0% { transform: translate(0); text-shadow: none; }
+  20% { transform: translate(-1px, 1px); text-shadow: -1px 0 #ff00c1, 1px 0 #00fff0; }
+  40% { transform: translate(1px, -1px); text-shadow: 1px 0 #ff00c1, -1px 0 #00fff0; }
+  60% { transform: translate(0); text-shadow: none; }
+  80% { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, 1px); }
+}
+
+/* 15. Electronic Circuit animations */
+.circuit-line {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: circuit-flow 4s linear infinite;
+}
+@keyframes circuit-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- 16. Cyberpunk SweetAlert2 Custom Styling --- */
+.swal2-popup {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  color: #f1f5f9 !important;
+}
+.light .swal2-popup, :root:not(.dark) .swal2-popup {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08) !important;
+  color: #0f172a !important;
+}
+.swal2-title {
+  color: #ffffff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+}
+.light .swal2-title, :root:not(.dark) .swal2-title {
+  color: #0f172a !important;
+}
+.swal2-html-container {
+  color: #94a3b8 !important;
+  font-size: 0.95rem !important;
+}
+.light .swal2-html-container, :root:not(.dark) .swal2-html-container {
+  color: #475569 !important;
+}
+.swal2-confirm {
+  background: linear-gradient(135deg, #3b82f6, #6366f1) !important;
+  border-radius: 14px !important;
+  padding: 12px 28px !important;
+  font-weight: bold !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+  transition: all 0.2s ease !important;
+}
+.swal2-confirm:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.5) !important;
+}
+.swal2-cancel {
+  background: #334155 !important;
+  color: #cbd5e1 !important;
+  border-radius: 14px !important;
+  padding: 12px 28px !important;
+  font-weight: bold !important;
+  transition: all 0.2s ease !important;
+}
+.light .swal2-cancel, :root:not(.dark) .swal2-cancel {
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+}
+.swal2-input {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+  box-shadow: none !important;
+  font-family: monospace !important;
+}
+.light .swal2-input, :root:not(.dark) .swal2-input {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+.swal2-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+}
+.swal2-toast {
+  background: rgba(15, 23, 42, 0.9) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.light .swal2-toast, :root:not(.dark) .swal2-toast {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* --- SUPER PROMAX VIP EFFECTS --- */
+
+/* 1. Mouse Aura Radial Glow */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(99, 102, 241, 0.06) 0%,
+    rgba(6, 182, 212, 0.03) 50%,
+    transparent 80%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* 2. Cyber Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* 3. Cyber Glitch Title */
+.cyber-glitch-hover:hover {
+  animation: glitch-anim 0.3s linear infinite;
+}
+@keyframes glitch-anim {
+  0% { text-shadow: -1px -1px #ff00c1, 1px 1px #00fff0; transform: translate(0); }
+  25% { text-shadow: 1px -1px #ff00c1, -1px 1px #00fff0; transform: translate(-1px, 1px); }
+  50% { text-shadow: -1px 1px #ff00c1, 1px -1px #00fff0; transform: translate(1px, -1px); }
+  75% { text-shadow: 1px 1px #ff00c1, -1px -1px #00fff0; transform: translate(-1px, -1px); }
+  100% { text-shadow: -1px -1px #ff00c1, 1px 1px #00fff0; transform: translate(0); }
+}
+
+/* 4. GPU-Accelerated Slide Up Reveal */
+.animate-slide-up {
+  opacity: 0;
+  transform: translate3d(0, 15px, 0);
+  animation: slideUpReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes slideUpReveal {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 5. Hologram Shimmer Loader */
+.hologram-loader {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.5) 25%,
+    rgba(99, 102, 241, 0.2) 37%,
+    rgba(30, 41, 59, 0.5) 63%
+  );
+  background-size: 400% 100%;
+  animation: hologram-sweep 1.4s ease infinite;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  box-shadow: inset 0 0 15px rgba(99, 102, 241, 0.05);
+}
+@keyframes hologram-sweep {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 6. Neon Brand Borders */
+.brand-facebook { --brand-color: #1877F2; }
+.brand-tiktok { --brand-color: #FE2C55; }
+.brand-instagram { --brand-color: #E1306C; }
+.brand-youtube { --brand-color: #FF0000; }
+
+.neon-border-sweep {
+  position: relative;
+}
+.neon-border-sweep::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--brand-color, #3b82f6), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.neon-border-sweep:hover::before {
+  opacity: 1;
+  animation: sweep-around 2s linear infinite;
+}
+@keyframes sweep-around {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* 7. Specular Glare Layer for 3D Card */
+.bg-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  opacity: var(--glare-opacity, 0);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* 8. Epic Glow Shadows */
+.shadow-premium-indigo {
+  box-shadow: 
+    0 10px 30px -10px rgba(99, 102, 241, 0.15),
+    0 1px 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+.shadow-premium-gold {
+  box-shadow: 
+    0 10px 30px -10px rgba(245, 158, 11, 0.18),
+    0 1px 1px 0 rgba(255, 255, 255, 0.1) inset;
+}
+
+/* --- SUPER PROMAX VIP EFFECTS (PHASE 2) --- */
+
+/* 9. Hologram Card Effect */
+.hologram-card {
+  position: relative;
+  overflow: hidden;
+}
+.hologram-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.3) 25%,
+    rgba(255, 255, 255, 0) 30%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 55%
+  );
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  background-size: 200% 200%;
+  animation: hologram-glare 3s infinite linear;
+}
+.hologram-card:hover::after {
+  opacity: 1;
+}
+@keyframes hologram-glare {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 10. Avatar Halo */
+.avatar-halo-wrapper {
+  position: relative;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(45deg, #ff007f, #7f00ff, #00ffff, #00ff7f);
+  background-size: 400% 400%;
+  animation: halo-spin 4s ease infinite;
+}
+@keyframes halo-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 11. Glow Pulse Input */
+.input-glow:focus-within {
+  box-shadow: 0 0 15px 2px rgba(99, 102, 241, 0.4);
+  border-color: rgba(99, 102, 241, 0.8) !important;
+  animation: input-breathe 2s infinite alternate;
+}
+@keyframes input-breathe {
+  0% { box-shadow: 0 0 10px 1px rgba(99, 102, 241, 0.3); }
+  100% { box-shadow: 0 0 20px 4px rgba(99, 102, 241, 0.6); }
+}
+
+/* 12. Confetti Fullscreen */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+}
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  background-color: #f00;
+  top: -20px;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* --- SUPER PROMAX VIP EFFECTS (PHASE 3) --- */
+
+/* 13. Custom Scrollbar chuẩn Cyber */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.7);
+}
+
+/* 14. Kính mờ nhiễu hạt (Noise Glass) */
+.noise-bg {
+  position: relative;
+}
+.noise-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  z-index: 0;
+}
+.dark .noise-bg::before {
+  opacity: 0.05;
+}
+
+/* 15. Skeleton Shimmer */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+.dark .skeleton-shimmer {
+  background-color: rgba(30, 41, 59, 0.5);
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 2s infinite;
+}
+.dark .skeleton-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.02) 20%,
+    rgba(255, 255, 255, 0.05) 60%,
+    rgba(255, 255, 255, 0)
+  );
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 16. Odometer Animation Support */
+.odometer-digit {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 17. Parallax Orbs Animation */
+.animate-float-orb {
+  animation: float-orb 15s ease-in-out infinite alternate;
+}
+.animate-float-orb-reverse {
+  animation: float-orb 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes float-orb {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* 18. Phase 5: Animations & Micro-polish */
+
+/* Staggered List Item */
+.stagger-item {
+  opacity: 0;
+  animation: stagger-fade-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes stagger-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* v-ripple styles */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  pointer-events: none;
+}
+.dark .ripple-effect {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Animated Gradient Border */
+.animated-gradient-border {
+  position: relative;
+  z-index: 1;
+  border: 2px solid transparent !important;
+  background-clip: padding-box !important;
+}
+.animated-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  z-index: -1;
+  background: linear-gradient(90deg, #3b82f6, #ec4899, #8b5cf6, #3b82f6);
+  background-size: 200% 100%;
+  animation: rgb-border 3s linear infinite;
+  pointer-events: none;
+}
+@keyframes rgb-border {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Breathing Skeleton */
+.skeleton-breathe {
+  animation: skeleton-breathe 2s ease-in-out infinite;
+}
+@keyframes skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+

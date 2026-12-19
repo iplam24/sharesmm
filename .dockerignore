@@ -1,0 +1,7 @@
+target
+.git
+.idea
+.vscode
+node_modules
+admin-client/node_modules
+user-client/node_modules
