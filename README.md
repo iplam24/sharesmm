@@ -1,1 +1,1 @@
-backend JAVA 21 ++, fe vuejs, node 20 ++
+backend JAVA 21 ++, fe  node 20 ++
